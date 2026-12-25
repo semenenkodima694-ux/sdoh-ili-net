@@ -4,7 +4,8 @@ from google.auth.transport.requests import Request
 
 TEST = os.environ.get("TEST") == "true"
 NOW = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Kyiv")).isoformat(timespec="seconds")
-KEY = os.environ["GEMINI_API_KEY"]
+KEYS = os.environ["GEMINI_API_KEY"].split()
+KEY = KEYS[0]
 PROMPT = (f"Today is {NOW[:10]}. Use Google Search to check the latest news: has Vladimir Putin, "
           "President of Russia, died? Rumors, fakes and satire do not count. "
           "Answer with exactly one word: DEAD, ALIVE or UNKNOWN.")
@@ -43,12 +44,14 @@ async def live(model):
             if s.get("turnComplete") and text: return verdict(text, grounded)
 
 def gemini():
+    global KEY
     errors = []
-    for model, call in (("gemini-2.5-flash-lite", rest), ("gemini-3.8-live", lambda m: asyncio.run(live(m)))):
-        try:
-            res = call(model); print("::notice::модель " + model); return res
-        except Exception as e:
-            errors.append(f"{model}: {e}")
+    for i, KEY in enumerate(KEYS, 1):
+        for model, call in (("gemini-2.5-flash-lite", rest), ("gemini-3.8-live", lambda m: asyncio.run(live(m)))):
+            try:
+                res = call(model); print(f"::notice::модель {model}, ключ {i}"); return res
+            except Exception as e:
+                errors.append(f"ключ {i} {model}: {str(e)[:70]}")
     raise RuntimeError("; ".join(errors))
 
 def wikidata():
