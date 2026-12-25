@@ -12,6 +12,6 @@
       <TextView android:id="@+id/date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:textColor="#E6FFFFFF" android:textSize="14sp"/>
     </LinearLayout>
     <Switch android:id="@+id/daily" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:padding="18dp" android:background="@drawable/box" android:backgroundTint="@color/panel" android:text="Писать каждый день" android:textColor="@color/ink" android:textSize="17sp"/>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:text="Источники: новости Google и Викиданные" android:textColor="#7C8797" android:textSize="12sp"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:text="Источники: Google Новости и Викиданные" android:textColor="#7C8797" android:textSize="12sp"/>
   </LinearLayout>
 </LinearLayout>

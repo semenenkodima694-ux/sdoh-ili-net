@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
-      - run: pip install requests==2.32.3 google-auth==2.38.0 websockets==14.2
+      - run: pip install requests==2.32.3 google-auth==2.38.0
       - run: python server/check.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
