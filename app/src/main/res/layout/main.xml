@@ -1,0 +1,17 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+  android:layout_height="match_parent" android:orientation="vertical" android:background="@color/head" android:fitsSystemWindows="true">
+  <LinearLayout android:id="@+id/header" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="СДОХ ИЛИ НЕТ" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:letterSpacing="0.06"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ежедневная проверка" android:textColor="#AEBBD0" android:textSize="13sp"/>
+  </LinearLayout>
+  <View android:layout_width="match_parent" android:layout_height="3dp" android:background="#F2C230"/>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:background="@color/page" android:padding="16dp">
+    <LinearLayout android:id="@+id/card" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:background="@drawable/box" android:backgroundTint="@color/wait" android:padding="20dp">
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ПУТИН" android:textColor="#CCFFFFFF" android:textSize="16sp" android:letterSpacing="0.2"/>
+      <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="#FFFFFF" android:textSize="56sp" android:textStyle="bold"/>
+      <TextView android:id="@+id/date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:textColor="#E6FFFFFF" android:textSize="14sp"/>
+    </LinearLayout>
+    <Switch android:id="@+id/daily" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:padding="18dp" android:background="@drawable/box" android:backgroundTint="@color/panel" android:text="Писать каждый день" android:textColor="@color/ink" android:textSize="17sp"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:text="Источники: новости Google и Викиданные" android:textColor="#7C8797" android:textSize="12sp"/>
+  </LinearLayout>
+</LinearLayout>
