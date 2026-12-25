@@ -51,7 +51,7 @@ def gemini():
             try:
                 res = call(model); print(f"::notice::модель {model}, ключ {i}"); return res
             except Exception as e:
-                errors.append(f"ключ {i} {model}: {str(e)[:70]}")
+                errors.append(f"ключ {i} {model}: {str(e)[:45]}")
     raise RuntimeError("; ".join(errors))
 
 def wikidata():
@@ -79,7 +79,7 @@ try:
     ok = True
 except Exception as e:
     status.update(error=f"{NOW} {e}"[:600]); ok = False
-    print("::error::" + str(e).replace("\n", " ")[:600])
+    print("::error::" + str(e).replace("\n", " ")[:900])
 json.dump(status, open("status.json", "w"), ensure_ascii=False)
 if ok:
     push("test" if TEST else "daily", "Сдох" if status["dead"] else "Не сдох",
