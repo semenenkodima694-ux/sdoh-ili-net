@@ -1,1 +1,1 @@
-{"dead": false, "checked_at": "2026-12-30T10:48:11+02:00", "error": null}
+{"dead": false, "checked_at": "2026-12-30T10:48:11+02:00", "error": "2026-12-31T10:46:07+02:00 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=Putin+dead+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen"}
